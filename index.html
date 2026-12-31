@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 年度黑胶唱片足迹盒 — Twelve months in rotation</title>
+  <meta property="og:title" content="2026 年度黑胶唱片足迹盒" />
+  <meta property="og:description" content="Twelve months in rotation · 3D 环绕照片足迹与桌面黑胶唱片机" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F3EF',
+            ink: '#1E1D1B',
+            muted: '#7B776F',
+            boxDark: '#262523',
+            boxEdge: '#3A3834',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --paper: #f5f3ef;
+      --ink: #1e1d1b;
+      --box-dark: #262523;
+      --vinyl-black: #141414;
+      --ease-damped: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 细腻纸张微噪点纹理 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 60;
+      background-image: radial-gradient(#000 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* 收纳盒亚麻布纹理 */
+    .linen-texture {
+      background-color: #262523;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* ================= 视图一：收纳盒 3D 透视 ================= */
+    .box-stage {
+      perspective: 1400px;
+    }
+
+    .vinyl-box {
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 34px 70px -18px rgba(24, 22, 19, 0.28),
+        0 14px 28px -12px rgba(24, 22, 19, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .box-lid {
+      transform-origin: top center;
+      transition: transform 680ms var(--ease-damped), opacity 500ms ease;
+    }
+
+    .box-closed .box-lid {
+      transform: rotateX(0deg) translateZ(16px);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .box-open .box-lid {
+      transform: rotateX(108deg) translateY(-10px) translateZ(8px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .record-spine {
+      transition:
+        transform 340ms var(--ease-damped),
+        box-shadow 340ms var(--ease-damped),
+        opacity 450ms var(--ease-damped);
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .record-spine.entering {
+      opacity: 0;
+      transform: translateY(42px);
+    }
+
+    .record-spine.is-hovered {
+      transform: translateY(-24px) scale(1.018);
+      box-shadow: 0 22px 36px -10px rgba(0, 0, 0, 0.58);
+      z-index: 30;
+    }
+
+    .record-spine.shift-left {
+      transform: translateX(-8px);
+    }
+    .record-spine.shift-right {
+      transform: translateX(8px);
+    }
+
+    /* ================= 视图二：3D 环绕照片舞台 ================= */
+    .orbit-viewport {
+      perspective: 1450px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .orbit-ring {
+      position: relative;
+      transform-style: preserve-3d;
+      width: 100%;
+      height: 100%;
+    }
+
+    .orbit-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      cursor: pointer;
+      transition: box-shadow 320ms ease, border-color 320ms ease;
+    }
+
+    .orbit-card-inner {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fffdf9;
+      border: 1px solid rgba(30, 29, 27, 0.12);
+      box-shadow:
+        0 20px 44px -18px rgba(24, 22, 19, 0.34),
+        0 4px 12px -4px rgba(24, 22, 19, 0.12);
+    }
+
+    .orbit-reflection {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 30px;
+      margin-top: 5px;
+      border-radius: 8px;
+      background: linear-gradient(to bottom, rgba(38, 37, 35, 0.12), transparent);
+      transform: scaleY(-0.65);
+      filter: blur(2px);
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .deck-ambient-shadow {
+      background: radial-gradient(ellipse at center, rgba(38, 37, 35, 0.16) 0%, rgba(38, 37, 35, 0.04) 48%, transparent 74%);
+    }
+
+    /* ================= 现实桌面与胡桃木黑胶唱机 ================= */
+    .desk-surface {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(235, 229, 220, 0.4) 55%, rgba(214, 206, 194, 0.55) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 108, 92, 0.025) 0px,
+          rgba(120, 108, 92, 0.025) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .turntable-perspective {
+      perspective: 1100px;
+    }
+
+    .turntable-assembly {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(16deg);
+      transform-origin: center bottom;
+      transition: transform 600ms var(--ease-damped);
+    }
+
+    .turntable-foot {
+      position: absolute;
+      bottom: -22px;
+      width: 44px;
+      height: 18px;
+      border-radius: 50% / 38%;
+      background: linear-gradient(180deg, #4b4844 0%, #242220 55%, #121110 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 10px 18px rgba(20, 16, 12, 0.48),
+        0 4px 6px rgba(20, 16, 12, 0.35),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.7);
+      z-index: 1;
+    }
+    .turntable-foot::after {
+      content: '';
+      position: absolute;
+      inset: 3px 6px 5px;
+      border-radius: 50%;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .turntable-desk-shadow {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      bottom: -34px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(28, 22, 16, 0.44) 0%, rgba(28, 22, 16, 0.16) 58%, transparent 78%);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .walnut-deck {
+      position: relative;
+      z-index: 2;
+      background:
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 214, 178, 0.04) 0px,
+          rgba(255, 214, 178, 0.04) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          89deg,
+          rgba(24, 14, 8, 0.18) 0px,
+          rgba(24, 14, 8, 0.18) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        linear-gradient(160deg, #6e4f3a 0%, #4d3525 46%, #3a261a 100%);
+      border-top: 1px solid rgba(255, 228, 200, 0.28);
+      border-left: 1px solid rgba(255, 220, 190, 0.14);
+      border-right: 1px solid rgba(20, 12, 8, 0.5);
+      box-shadow:
+        inset 0 2px 12px rgba(255, 225, 195, 0.08),
+        inset 0 -3px 10px rgba(15, 9, 5, 0.45),
+        0 18px 34px -10px rgba(20, 14, 9, 0.48);
+    }
+
+    .walnut-front-edge {
+      position: relative;
+      z-index: 3;
+      height: 44px;
+      margin-top: -2px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 210, 175, 0.03) 0px,
+          rgba(255, 210, 175, 0.03) 3px,
+          transparent 3px,
+          transparent 16px
+        ),
+        linear-gradient(180deg, #432d1f 0%, #2d1d13 55%, #1e130c 100%);
+      border-top: 1px solid rgba(255, 224, 196, 0.2);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 16px 26px -10px rgba(20, 14, 10, 0.55),
+        inset 0 1px 0 rgba(255, 224, 196, 0.12);
+    }
+
+    .metal-knob {
+      background: conic-gradient(from 25deg, #d8d4cc, #8d8880, #ebe7e0, #6f6a63, #d8d4cc);
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+      transition: transform 220ms var(--ease-damped), box-shadow 220ms ease;
+    }
+    .metal-knob:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .metal-platter-rim {
+      background: radial-gradient(circle at center, #181817 62%, #b5b0a6 68%, #6d6962 72%, #232220 75%);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.6),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .spindle-pin {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5f3ef 0%, #9b968e 55%, #3d3a36 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ================= 黑胶唱片与唱臂 ================= */
+    .vinyl-disc {
+      position: relative;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 35deg,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.16) 22deg,
+          transparent 48deg,
+          transparent 180deg,
+          rgba(255, 255, 255, 0.12) 202deg,
+          transparent 228deg,
+          transparent 360deg
+        ),
+        repeating-radial-gradient(
+          circle at center,
+          #141414 0px,
+          #141414 2px,
+          #1d1d1c 3px,
+          #121212 4px
+        );
+      box-shadow:
+        0 18px 36px -10px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+        0 0 0 2px #0f0f0e;
+    }
+
+    .vinyl-spinner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .tonearm-pivot {
+      transform-origin: 50% 18%;
+      transition: transform 420ms var(--ease-damped);
+    }
+    .tonearm-engaged {
+      transform: rotate(24deg);
+    }
+    .tonearm-rest {
+      transform: rotate(-16deg);
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: #f5f3ef;
+      opacity: 0.35;
+      height: 4px;
+      transition: height 200ms ease, opacity 200ms ease;
+    }
+    .eq-playing .eq-bar {
+      opacity: 0.9;
+      animation: eqPulse 1s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* 音量滑杆样式 */
+    input[type='range'].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 240, 215, 0.18);
+      outline: none;
+    }
+    input[type='range'].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f0ece4, #9c968b);
+      border: 1px solid rgba(0, 0, 0, 0.5);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    /* 抽屉与视图过渡 */
+    .drawer-panel {
+      transition: transform 380ms var(--ease-damped);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+    .drawer-open {
+      transform: translateX(0);
+    }
+
+    .view-layer {
+      transition: opacity 420ms var(--ease-damped), transform 460ms var(--ease-damped);
+    }
+    .view-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      position: fixed;
+      inset: 0;
+      visibility: hidden;
+    }
+    .view-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      position: relative;
+      visibility: visible;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink selection:bg-boxDark selection:text-paper">
+  <!-- ================= 视图一：收纳盒总览态 (Box View) ================= -->
+  <main id="boxView" class="view-layer view-active min-h-screen flex flex-col justify-between px-4 sm:px-8 py-6 sm:py-10">
+    <header class="text-center max-w-2xl mx-auto pt-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/[0.04] border border-black/[0.06] text-[10px] tracking-[0.2em] uppercase text-muted mb-3">
+        <span id="dataSourceBadgeDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600/80"></span>
+        <span id="dataSourceBadgeText">IndexedDB 本地自动保存已启用</span>
+      </div>
+      <h1 class="font-serif text-5xl sm:text-7xl tracking-tight font-medium text-ink leading-none">
+        2026
+      </h1>
+      <p class="mt-2 sm:mt-3 font-serif italic text-base sm:text-lg text-muted tracking-wide">
+        Twelve months in rotation
+      </p>
+      <p class="mt-3 text-xs sm:text-[13px] tracking-[0.12em] text-muted/80 uppercase">
+        点击任意月份唱片 · 开启 3D 环绕足迹与桌面唱机
+      </p>
+    </header>
+
+    <section class="w-full max-w-6xl mx-auto my-6 sm:my-10 box-stage">
+      <div id="vinylBox" class="vinyl-box box-open linen-texture rounded-2xl border border-white/10 p-4 sm:p-7 md:p-9 relative">
+        <div class="absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
+
+        <!-- 盒盖 -->
+        <div class="box-lid absolute inset-0 z-40 rounded-2xl linen-texture border border-white/15 flex flex-col items-center justify-center p-6">
+          <div class="border border-white/15 rounded-xl px-8 py-6 text-center backdrop-blur-[1px]">
+            <div class="font-serif text-5xl sm:text-6xl text-paper/90 tracking-widest">2026</div>
+            <div class="mt-2 text-[11px] tracking-[0.28em] uppercase text-paper/50">
+              Archive Edition · 12 LPs
+            </div>
+            <button
+              id="openFromLidBtn"
+              class="mt-6 px-5 py-2 rounded-full border border-paper/30 text-paper/90 text-xs tracking-widest hover:bg-paper hover:text-boxDark transition-colors"
+            >
+              开启唱片盒
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 张侧立唱片轨道 -->
+        <div
+          id="recordShelf"
+          class="flex items-end gap-2.5 sm:gap-3 md:gap-3.5 overflow-x-auto no-scrollbar pt-10 pb-2 px-1 min-h-[280px] sm:min-h-[340px]"
+          aria-label="2026 年 12 个月份黑胶唱片"
+        ></div>
+
+        <!-- 盒体前挡板 -->
+        <div class="mt-1 h-12 sm:h-14 rounded-lg bg-[#1d1c1a] border border-white/10 shadow-inner flex items-center justify-between px-4 sm:px-6 relative z-30">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-paper/30"></span>
+            <span class="font-serif text-xs sm:text-sm tracking-[0.2em] text-paper/65 uppercase">
+              Personal Footprints · LP Collection
+            </span>
+          </div>
+          <span id="totalPhotosBadge" class="text-[11px] text-paper/55 tracking-widest">
+            01 — 12
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部数据备份与控制工具栏 -->
+    <footer class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pb-2">
+      <button
+        id="toggleLidBtn"
+        class="px-4 py-2 rounded-full bg-boxDark text-paper text-xs tracking-[0.12em] hover:bg-black transition-all shadow-sm flex items-center gap-2"
+      >
+        <span id="lidBtnDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300/80"></span>
+        <span id="lidBtnText">合上盒盖</span>
+      </button>
+
+      <button
+        id="exportJsonBtn"
+        class="px-4 py-2 rounded-full border border-black/15 bg-white/70 text-ink text-xs tracking-wide hover:bg-white transition-colors"
+      >
+        导出 JSON 备份
+      </button>
+
+      <label
+        for="importJsonInput"
+        class="cursor-pointer px-4 py-2 rounded-full border border-black/15 bg-white/70 text-ink text-xs tracking-wide hover:bg-white transition-colors"
+      >
+        导入 JSON
+      </label>
+      <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+
+      <button
+        id="resetDemoBtn"
+        class="px-4 py-2 rounded-full border border-black/10 text-muted text-xs tracking-wide hover:text-red-700 hover:border-red-200 transition-colors"
+      >
+        恢复默认示例
+      </button>
+    </footer>
+  </main>
+
+  <!-- ================= 视图二：月度 3D 立体舞台 (Month Stage View) ================= -->
+  <section id="stageView" class="view-layer view-hidden min-h-screen flex flex-col justify-between px-3 sm:px-8 py-4 sm:py-6">
+    <!-- 顶部控制栏 -->
+    <header class="w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-black/10 z-30">
+      <button
+        id="backToBoxBtn"
+        class="group inline-flex items-center gap-1.5 text-xs sm:text-sm tracking-wide text-ink/80 hover:text-ink transition-colors py-2 px-2.5 -ml-2 rounded-lg hover:bg-black/5"
+      >
+        <span class="transition-transform group-hover:-translate-x-1">←</span>
+        <span class="font-serif text-base sm:text-lg">2026 唱片盒</span>
+      </button>
+
+      <div class="text-center order-3 sm:order-2 w-full sm:w-auto flex sm:flex-col items-center justify-center gap-2 sm:gap-0">
+        <div id="stageMonthLabel" class="font-serif text-xl sm:text-2xl tracking-wider text-ink">
+          01 · JAN
+        </div>
+        <div id="stageMonthTheme" class="text-[11px] text-muted tracking-widest sm:mt-0.5">
+          初雪与静谧
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
+        <button
+          id="autoOrbitToggleBtn"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full border border-black/15 text-[11px] tracking-wider hover:bg-black/5 transition-colors flex items-center gap-1.5"
+          title="开关自动环绕"
+        >
+          <span id="orbitDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span class="hidden xs:inline">自动环绕</span>
+        </button>
+
+        <button
+          id="openManagerBtn"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full border border-black/15 bg-white/80 text-[11px] tracking-wider hover:bg-white transition-colors"
+        >
+          照片管理 (<span id="managerCountInline">9</span>)
+        </button>
+
+        <button
+          id="generatePosterBtn"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full border border-amber-900/25 bg-amber-50/80 text-amber-950 text-[11px] tracking-wider hover:bg-amber-100/80 transition-colors"
+        >
+          生成分享海报
+        </button>
+
+        <label
+          for="photoUploadInput"
+          class="cursor-pointer px-3 py-1.5 rounded-full bg-boxDark text-paper text-[11px] tracking-wider hover:bg-black transition-colors"
+        >
+          + 导入照片
+        </label>
+        <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" />
+
+        <div class="hidden sm:flex items-center gap-1 ml-1">
+          <button
+            id="prevMonthBtn"
+            class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-xs hover:bg-boxDark hover:text-paper transition-colors"
+            title="上一个月 (←)"
+          >
+            ←
+          </button>
+          <button
+            id="nextMonthBtn"
+            class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-xs hover:bg-boxDark hover:text-paper transition-colors"
+            title="下一个月 (→)"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 上方舞台：3D 环绕照片轨道 (Upper Stage) -->
+    <div class="relative w-full max-w-7xl mx-auto flex-1 flex flex-col items-center justify-center pt-3 pb-1 min-h-[340px] sm:min-h-[410px]">
+      <div class="text-[11px] tracking-[0.18em] uppercase text-muted/75 mb-1 flex items-center gap-2">
+        <span id="orbitCountText">09 PHOTOS</span>
+        <span>·</span>
+        <span>拖拽或滚轮旋转 · 点击正前方放大</span>
+      </div>
+
+      <div id="orbitViewport" class="orbit-viewport w-full h-[290px] sm:h-[345px] flex items-center justify-center cursor-grab active:cursor-grabbing">
+        <div id="orbitRing" class="orbit-ring"></div>
+      </div>
+
+      <div class="deck-ambient-shadow w-[300px] sm:w-[540px] h-7 -mt-3 pointer-events-none"></div>
+    </div>
+
+    <!-- 下方舞台：现实桌面上的 3D 胡桃木黑胶唱机 (Lower Stage) -->
+    <div class="w-full max-w-4xl mx-auto z-20 pt-1 pb-3 sm:pb-5">
+      <div class="desk-surface rounded-3xl px-3.5 sm:px-9 pt-4 sm:pt-6 pb-9 sm:pb-11 border border-black/5">
+        <div class="turntable-perspective max-w-[700px] mx-auto">
+          <div class="turntable-assembly">
+            <div class="turntable-desk-shadow"></div>
+
+            <!-- 4 个金属/橡胶避震脚垫 -->
+            <div class="turntable-foot left-5 sm:left-8"></div>
+            <div class="turntable-foot left-[28%] hidden sm:block"></div>
+            <div class="turntable-foot right-[28%] hidden sm:block"></div>
+            <div class="turntable-foot right-5 sm:right-8"></div>
+
+            <!-- 胡桃木主台面 -->
+            <div class="walnut-deck rounded-t-2xl px-4 sm:px-8 pt-4 sm:pt-6 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-7">
+              <!-- 左侧：金属转盘 + 黑胶唱片 + S 型拉丝金属唱臂 -->
+              <div class="relative shrink-0 w-[184px] h-[184px] sm:w-[214px] sm:h-[214px] flex items-center justify-center">
+                <div class="metal-platter-rim w-[178px] h-[178px] sm:w-[206px] sm:h-[206px] rounded-full flex items-center justify-center p-2">
+                  <div
+                    id="stageVinyl"
+                    class="vinyl-disc w-full h-full flex items-center justify-center cursor-pointer"
+                    title="点击唱片播放 / 暂停"
+                  >
+                    <div id="vinylSpinner" class="vinyl-spinner flex items-center justify-center relative">
+                      <div
+                        id="vinylLabel"
+                        class="w-[39%] h-[39%] rounded-full flex flex-col items-center justify-center text-center shadow-inner border border-black/30 relative overflow-hidden"
+                      >
+                        <span id="labelNum" class="font-serif text-[10px] tracking-[0.18em] text-paper/95 leading-none relative z-10">01</span>
+                        <span id="labelMonth" class="font-serif text-[13px] font-medium text-paper leading-none mt-0.5 relative z-10">JAN</span>
+                        <span class="spindle-pin mt-1 relative z-10"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 拟真 S 型拉丝金属唱臂 -->
+                <div
+                  id="tonearm"
+                  class="tonearm-pivot tonearm-rest absolute -top-1 -right-3 sm:-right-5 w-14 h-36 pointer-events-none z-20"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 64 160" class="w-full h-full drop-shadow-[0_6px_8px_rgba(0,0,0,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="armMetal" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#8b867d" />
+                        <stop offset="45%" stop-color="#f2efe9" />
+                        <stop offset="100%" stop-color="#69655e" />
+                      </linearGradient>
+                      <radialGradient id="pivotBase" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#d8d4cc" />
+                        <stop offset="65%" stop-color="#6e6a63" />
+                        <stop offset="100%" stop-color="#2b2926" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="20" y="6" width="24" height="14" rx="4" fill="url(#armMetal)" stroke="#2f2c28" stroke-width="1" />
+                    <circle cx="32" cy="30" r="14" fill="url(#pivotBase)" stroke="#1f1d1a" stroke-width="1.2" />
+                    <circle cx="32" cy="30" r="5" fill="#23211e" />
+                    <path
+                      d="M32 30 C32 58, 42 74, 34 98 C28 116, 20 124, 16 136"
+                      stroke="url(#armMetal)"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+                    <g transform="translate(10 132) rotate(16)">
+                      <rect x="0" y="0" width="13" height="22" rx="2.5" fill="#1e1c1a" stroke="#c8c2b8" stroke-width="0.9" />
+                      <line x1="6.5" y1="22" x2="6.5" y2="26" stroke="#e8e4dc" stroke-width="1.6" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 右侧：控制面板、曲目读数与音频导入 -->
+              <div class="flex-1 w-full min-w-0 flex flex-col justify-between gap-3 sm:py-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span id="turntableLed" class="w-2 h-2 rounded-full bg-paper/25 border border-black/40 transition-all"></span>
+                    <span id="turntableStatus" class="text-[10px] tracking-[0.22em] uppercase text-paper/60">Standby</span>
+                    <div id="eqBars" class="flex items-end gap-[2.5px] h-3.5 ml-1">
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] text-amber-100/50 tracking-wider">VOL</span>
+                    <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="studio-slider w-16 sm:w-20" />
+                  </div>
+                </div>
+
+                <!-- 曲目凹槽显示窗 -->
+                <div class="rounded-lg bg-[#1a1410]/80 border border-white/10 shadow-inner px-3.5 py-2">
+                  <div id="currentTrackName" class="font-serif text-xl sm:text-2xl text-amber-50/95 truncate leading-tight">
+                    Winter Morning
+                  </div>
+                  <div id="currentTrackSource" class="text-[11px] text-amber-100/50 truncate mt-0.5">
+                    内置氛围合成音 · 33 RPM
+                  </div>
+                </div>
+
+                <!-- 实体播放拨钮 + 曲库选择 + 本地音频上传 + 外链绑定 -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <button
+                    id="playPauseBtn"
+                    class="metal-knob shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-[#1f1c19] border border-black/40"
+                    aria-label="播放或暂停音乐"
+                    title="播放 / 暂停 (Space)"
+                  >
+                    <span id="playIcon" class="text-sm ml-0.5">▶</span>
+                  </button>
+
+                  <select
+                    id="trackSelect"
+                    class="flex-1 min-w-[125px] bg-[#1e1611]/90 border border-amber-100/20 rounded-lg px-2.5 py-2 text-xs text-amber-50/90 focus:outline-none focus:border-amber-200/50 shadow-inner"
+                  >
+                    <option value="winter" class="bg-boxDark text-paper">Winter Morning（冬晨）</option>
+                    <option value="rainy" class="bg-boxDark text-paper">Rainy Window（细雨）</option>
+                    <option value="afternoon" class="bg-boxDark text-paper">Late Afternoon（午后）</option>
+                    <option value="coastal" class="bg-boxDark text-paper">Coastal Breeze（海岸）</option>
+                    <option value="twilight" class="bg-boxDark text-paper">City Twilight（暮色）</option>
+                    <option value="pine" class="bg-boxDark text-paper">Quiet Pine（松林）</option>
+                  </select>
+
+                  <label
+                    for="audioUploadInput"
+                    class="cursor-pointer px-3 py-2 rounded-lg bg-gradient-to-b from-[#d8d3c9] to-[#a9a399] text-[#1f1d1a] text-[11px] font-medium border border-black/30 shadow hover:brightness-105 transition-all shrink-0"
+                  >
+                    本地音频
+                  </label>
+                  <input id="audioUploadInput" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/*" class="hidden" />
+
+                  <button
+                    id="bindAudioUrlBtn"
+                    class="px-3 py-2 rounded-lg bg-[#2a2019] border border-amber-100/20 text-amber-50/85 text-[11px] hover:bg-[#382b22] transition-colors shrink-0"
+                  >
+                    外链绑定
+                  </button>
+                </div>
+                <p class="text-[10px] text-amber-100/40 leading-snug">
+                  支持 MP3/M4A/WAV 本地音频与直链；第三方音乐软件加密缓存（如 .ncm/.qmcflac）受版权保护，无法在网页内直接解码。
+                </p>
+              </div>
+            </div>
+
+            <!-- 胡桃木前立面 -->
+            <div class="walnut-front-edge flex items-center justify-between px-5 sm:px-8">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-1.5 rounded-full bg-black/50 border-b border-white/10"></span>
+                <span class="font-serif text-[11px] tracking-[0.24em] text-amber-100/50 uppercase">
+                  Walnut Direct-Drive Turntable
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-[10px] tracking-[0.18em] text-amber-100/40 uppercase">
+                <span>33 ⅓</span>
+                <span class="w-1 h-1 rounded-full bg-amber-200/35"></span>
+                <span>45 RPM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 照片管理侧边抽屉 (Photo Manager Drawer) ================= -->
+  <div id="managerBackdrop" class="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-300"></div>
+  <aside
+    id="managerDrawer"
+    class="drawer-panel drawer-closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#FBF9F5] border-l border-black/10 shadow-2xl flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-black/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl text-ink leading-none">照片管理</h2>
+        <p id="managerSubtitle" class="text-[11px] text-muted tracking-wider mt-1">01 · JAN · 共 9 张照片</p>
+      </div>
+      <button id="closeManagerBtn" class="w-9 h-9 rounded-full hover:bg-black/5 flex items-center justify-center text-ink/70">✕</button>
+    </div>
+
+    <div class="px-5 py-3 border-b border-black/5 bg-black/[0.02] flex items-center justify-between gap-2">
+      <label
+        for="photoUploadInputDrawer"
+        class="cursor-pointer px-4 py-2 rounded-full bg-boxDark text-paper text-xs tracking-wide hover:bg-black transition-colors"
+      >
+        + 批量导入照片（可一次选 9+ 张）
+      </label>
+      <input id="photoUploadInputDrawer" type="file" accept="image/*" multiple class="hidden" />
+      <span class="text-[10px] text-muted">自动压缩至 ≤1200px</span>
+    </div>
+
+    <div id="managerList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  </aside>
+
+  <!-- ================= 音频外链绑定弹窗 ================= -->
+  <div id="audioUrlModal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#FBF9F5] rounded-2xl border border-black/10 max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-serif text-2xl text-ink">绑定音频直链 / 分享链接</h3>
+      <p class="text-xs text-muted mt-1 leading-relaxed">
+        填入可公开访问的 MP3/M4A 音频直链或外链备注。保存后将自动写入 IndexedDB。
+      </p>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="text-[11px] text-muted uppercase tracking-wider">曲目名称</label>
+          <input id="urlTrackTitleInput" type="text" placeholder="例如：晴天（2026 夏日版）" class="mt-1 w-full px-3 py-2 rounded-lg border border-black/15 bg-white text-sm focus:outline-none focus:border-boxDark" />
+        </div>
+        <div>
+          <label class="text-[11px] text-muted uppercase tracking-wider">音频 URL</label>
+          <input id="urlTrackLinkInput" type="url" placeholder="https://example.com/audio.mp3" class="mt-1 w-full px-3 py-2 rounded-lg border border-black/15 bg-white text-sm focus:outline-none focus:border-boxDark" />
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2">
+        <button id="cancelAudioUrlBtn" class="px-4 py-2 rounded-full border border-black/15 text-xs hover:bg-black/5">取消</button>
+        <button id="saveAudioUrlBtn" class="px-5 py-2 rounded-full bg-boxDark text-paper text-xs hover:bg-black">保存绑定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 朋友圈分享海报预览弹窗 ================= -->
+  <div id="posterModal" class="fixed inset-0 z-50 bg-[#141311]/90 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#FBF9F5] rounded-2xl max-w-md w-full p-5 shadow-2xl flex flex-col items-center">
+      <div class="w-full flex items-center justify-between pb-3 border-b border-black/10">
+        <div>
+          <h3 class="font-serif text-xl text-ink">朋友圈分享海报</h3>
+          <p class="text-[11px] text-muted">高清竖版 Canvas 合成 · 可长按或下载保存</p>
+        </div>
+        <button id="closePosterBtn" class="w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center">✕</button>
+      </div>
+      <div class="my-4 w-full max-h-[60vh] overflow-y-auto rounded-xl border border-black/10 bg-paper flex justify-center">
+        <img id="posterPreviewImg" alt="2026 年度黑胶足迹海报" class="w-full h-auto block" />
+      </div>
+      <div class="w-full flex items-center gap-2">
+        <button id="downloadPosterBtn" class="flex-1 py-2.5 rounded-full bg-boxDark text-paper text-xs tracking-wider hover:bg-black transition-colors">
+          下载高清海报 PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 无边框灯箱预览 ================= -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 bg-[#141311]/92 backdrop-blur-md hidden items-center justify-center p-4 sm:p-10 opacity-0 transition-opacity duration-300"
+  >
+    <button
+      id="closeLightboxBtn"
+      class="absolute top-5 right-5 sm:top-8 sm:right-8 w-10 h-10 rounded-full border border-white/25 text-paper flex items-center justify-center hover:bg-white/10 transition-colors"
+      aria-label="关闭灯箱"
+    >
+      ✕
+    </button>
+    <button
+      id="lightboxPrevBtn"
+      class="hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/20 text-paper items-center justify-center hover:bg-white/10 transition-colors"
+      aria-label="上一张"
+    >
+      ←
+    </button>
+    <button
+      id="lightboxNextBtn"
+      class="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/20 text-paper items-center justify-center hover:bg-white/10 transition-colors"
+      aria-label="下一张"
+    >
+      →
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div id="lightboxVisual" class="w-full max-h-[72vh] rounded-xl overflow-hidden shadow-2xl flex items-center justify-center"></div>
+      <div class="mt-5 text-center text-paper/90 max-w-xl">
+        <div id="lightboxMeta" class="text-xs tracking-[0.2em] uppercase text-paper/60"></div>
+        <p id="lightboxCaption" class="font-serif text-xl sm:text-2xl mt-1.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-boxDark text-paper text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <script>
+    /**
+     * 内置氛围曲库定义（Web Audio API 柔和和弦垫音）
+     */
+    const TRACK_LIBRARY = {
+      winter: { name: 'Winter Morning', desc: '冬晨薄雾', notes: [261.63, 329.63, 392.0, 493.88], wave: 'sine', tempo: 3200 },
+      rainy: { name: 'Rainy Window', desc: '窗边细雨', notes: [220.0, 261.63, 329.63, 392.0], wave: 'triangle', tempo: 2900 },
+      afternoon: { name: 'Late Afternoon', desc: '午后暖阳', notes: [293.66, 369.99, 440.0, 554.37], wave: 'sine', tempo: 2600 },
+      coastal: { name: 'Coastal Breeze', desc: '海岸微风', notes: [246.94, 311.13, 369.99, 493.88], wave: 'sine', tempo: 3400 },
+      twilight: { name: 'City Twilight', desc: '城市暮色', notes: [196.0, 246.94, 293.66, 369.99], wave: 'triangle', tempo: 3000 },
+      pine: { name: 'Quiet Pine', desc: '静谧松林', notes: [233.08, 293.66, 349.23, 440.0], wave: 'sine', tempo: 3600 },
+    };
+
+    const MONTH_META = [
+      { num: '01', abbr: 'JAN', full: 'January', theme: '初雪与静谧', color: '#7D8C96', trackKey: 'winter' },
+      { num: '02', abbr: 'FEB', full: 'February', theme: '细雨与灯影', color: '#6E7A73', trackKey: 'rainy' },
+      { num: '03', abbr: 'MAR', full: 'March', theme: '暖风与新芽', color: '#8E9B7E', trackKey: 'pine' },
+      { num: '04', abbr: 'APR', full: 'April', theme: '海岸与光斑', color: '#708C9C', trackKey: 'coastal' },
+      { num: '05', abbr: 'MAY', full: 'May', theme: '初夏与长昼', color: '#A38C6B', trackKey: 'afternoon' },
+      { num: '06', abbr: 'JUN', full: 'June', theme: '梅雨与爵士', color: '#5E6E78', trackKey: 'rainy' },
+      { num: '07', abbr: 'JUL', full: 'July', theme: '盛夏与蔚蓝', color: '#4E7A8C', trackKey: 'coastal' },
+      { num: '08', abbr: 'AUG', full: 'August', theme: '蝉鸣与午睡', color: '#9C8364', trackKey: 'afternoon' },
+      { num: '09', abbr: 'SEP', full: 'September', theme: '微凉与归途', color: '#8F7A6E', trackKey: 'twilight' },
+      { num: '10', abbr: 'OCT', full: 'October', theme: '琥珀与落叶', color: '#A36D4B', trackKey: 'afternoon' },
+      { num: '11', abbr: 'NOV', full: 'November', theme: '暮色与木香', color: '#6F6863', trackKey: 'twilight' },
+      { num: '12', abbr: 'DEC', full: 'December', theme: '年终与回响', color: '#5A5550', trackKey: 'winter' },
+    ];
+
+    /**
+     * 生成默认示例数据：每个月至少预置 9 张卡片，直接展示 9+ 环绕密度与九宫格海报
+     */
+    function buildDefaultMonths() {
+      const sampleLocs = ['京都 · 岚山', '上海 · 武康路', '家中 · 书桌', '海岸 · 晨雾', '旧书店 · 巷尾', '公园 · 长椅', '窗台 · 日落', '电车 · 靠窗', '街角 · 咖啡'];
+      const sampleCaps = [
+        '薄雾落在栏杆上，空气清冷得像玻璃。',
+        '午后的咖啡馆，黑胶机刚换上这一张。',
+        '把这一季的旧票据重新整理了一遍。',
+        '清晨出门，街灯还留着温柔的暖意。',
+        '躲雨走进安静的小店，待了一整个下午。',
+        '风开始变软，影子缓缓落在石板路上。',
+        '傍晚的光线斜穿过木窗，灰尘轻轻浮动。',
+        '列车驶过街口时，耳机里正好放到副歌。',
+        '点一杯热拿铁，把这一页留在 2026。',
+      ];
+      return MONTH_META.map((meta) => ({
+        ...meta,
+        customAudioUrl: null,
+        customAudioName: null,
+        customAudioBlobKey: null,
+        photos: sampleLocs.map((loc, idx) => ({
+          id: `${meta.num}-p${idx + 1}`,
+          date: `2026-${meta.num}-${String(Math.min(28, 3 + idx * 3)).padStart(2, '0')}`,
+          location: loc,
+          caption: sampleCaps[idx],
+          palette: ['#E6E1D9', meta.color, '#262523'],
+        })),
+      }));
+    }
+
+    let MONTHS_DATA = buildDefaultMonths();
+
+    /* ================= IndexedDB 持久化引擎 ================= */
+    const DB_NAME = 'VinylYear2026DB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'state';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const req = tx.objectStore(STORE_NAME).put(val, key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {}
+    }
+
+    async function idbDelete(key) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    async function saveDraftToIDB() {
+      // 将状态序列化存入 IndexedDB（排除临时 blob: URL，保留 base64/相对路径/https 链接与音频 key）
+      const clean = MONTHS_DATA.map((m) => ({
+        ...m,
+        customAudioUrl: m.customAudioUrl && m.customAudioUrl.startsWith('blob:') ? null : m.customAudioUrl,
+      }));
+      await idbSet('year_2026_draft', clean);
+      updateBadgeStatus('已自动保存至本地 IndexedDB', 'bg-emerald-600');
+    }
+
+    function updateBadgeStatus(text, dotColorClass) {
+      const textEl = document.getElementById('dataSourceBadgeText');
+      const dotEl = document.getElementById('dataSourceBadgeDot');
+      if (textEl) textEl.textContent = text;
+      if (dotEl) dotEl.className = `w-1.5 h-1.5 rounded-full ${dotColorClass}`;
+    }
+
+    async function loadInitialData() {
+      // 1. 检查本地 IndexedDB 草稿
+      const localDraft = await idbGet('year_2026_draft');
+      if (localDraft && Array.isArray(localDraft) && localDraft.length === 12) {
+        MONTHS_DATA = localDraft;
+        updateBadgeStatus('已加载本地 IndexedDB 草稿', 'bg-emerald-600');
+        return;
+      }
+
+      // 2. 若无本地草稿，尝试读取 GitHub Pages 同域静态清单 ./data/year-2026.json?v=202612
+      try {
+        const res = await fetch('./data/year-2026.json?v=202612', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.months) && json.months.length) {
+            const defaults = buildDefaultMonths();
+            json.months.forEach((rm, idx) => {
+              const targetIdx = typeof rm.month === 'number' ? rm.month - 1 : idx;
+              if (targetIdx >= 0 && targetIdx < 12) {
+                defaults[targetIdx] = {
+                  ...defaults[targetIdx],
+                  theme: rm.theme || defaults[targetIdx].theme,
+                  color: rm.themeColor || rm.color || defaults[targetIdx].color,
+                  customAudioName: rm.music?.title || rm.customAudioName || null,
+                  customAudioUrl: rm.music?.url || rm.customAudioUrl || null,
+                  photos: Array.isArray(rm.photos) && rm.photos.length
+                    ? rm.photos.map((p, i) => ({
+                        id: p.id || `${defaults[targetIdx].num}-r${i + 1}`,
+                        date: p.date || `2026-${defaults[targetIdx].num}-01`,
+                        location: p.location || '',
+                        caption: p.caption || '',
+                        dataUrl: p.dataUrl || p.url || null,
+                        palette: p.palette || ['#E6E1D9', defaults[targetIdx].color, '#262523'],
+                      }))
+                    : defaults[targetIdx].photos,
+                };
+              }
+            });
+            MONTHS_DATA = defaults;
+            updateBadgeStatus('已加载线上静态清单 year-2026.json', 'bg-sky-600');
+            return;
+          }
+        }
+      } catch (_) {}
+
+      // 3. 默认示例数据
+      MONTHS_DATA = buildDefaultMonths();
+      updateBadgeStatus('当前为默认示例（导入内容会自动保存）', 'bg-amber-600');
+    }
+
+    /* ================= 全局运行状态 ================= */
+    let currentMonthIndex = 0;
+    let currentLightboxIndex = 0;
+    let isBoxOpen = true;
+    let isPlaying = false;
+    let volumeLevel = 0.7;
+
+    let discAngle = 0;
+    let discSpeed = 0;
+    const TARGET_DISC_SPEED = 0.36;
+
+    let orbitAngle = 0;
+    let orbitTargetAngle = null;
+    let orbitAutoEnabled = true;
+    let isDraggingOrbit = false;
+    let dragStartX = 0;
+    let dragMoved = false;
+    let dragVelocity = 0;
+    let lastDragX = 0;
+
+    let audioCtx = null;
+    let ambientTimer = null;
+    let customAudioEl = null;
+    let activeBlobUrl = null;
+
+    /* ================= DOM 引用 ================= */
+    const boxView = document.getElementById('boxView');
+    const stageView = document.getElementById('stageView');
+    const vinylBox = document.getElementById('vinylBox');
+    const recordShelf = document.getElementById('recordShelf');
+    const totalPhotosBadge = document.getElementById('totalPhotosBadge');
+    const toggleLidBtn = document.getElementById('toggleLidBtn');
+    const openFromLidBtn = document.getElementById('openFromLidBtn');
+    const lidBtnText = document.getElementById('lidBtnText');
+    const lidBtnDot = document.getElementById('lidBtnDot');
+
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+    const importJsonInput = document.getElementById('importJsonInput');
+    const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+    const backToBoxBtn = document.getElementById('backToBoxBtn');
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const stageMonthLabel = document.getElementById('stageMonthLabel');
+    const stageMonthTheme = document.getElementById('stageMonthTheme');
+    const autoOrbitToggleBtn = document.getElementById('autoOrbitToggleBtn');
+    const orbitDot = document.getElementById('orbitDot');
+    const orbitCountText = document.getElementById('orbitCountText');
+    const managerCountInline = document.getElementById('managerCountInline');
+
+    const orbitViewport = document.getElementById('orbitViewport');
+    const orbitRing = document.getElementById('orbitRing');
+    const photoUploadInput = document.getElementById('photoUploadInput');
+    const photoUploadInputDrawer = document.getElementById('photoUploadInputDrawer');
+
+    const stageVinyl = document.getElementById('stageVinyl');
+    const vinylSpinner = document.getElementById('vinylSpinner');
+    const vinylLabel = document.getElementById('vinylLabel');
+    const labelNum = document.getElementById('labelNum');
+    const labelMonth = document.getElementById('labelMonth');
+    const tonearm = document.getElementById('tonearm');
+    const turntableLed = document.getElementById('turntableLed');
+    const turntableStatus = document.getElementById('turntableStatus');
+    const eqBars = document.getElementById('eqBars');
+    const volumeSlider = document.getElementById('volumeSlider');
+
+    const currentTrackName = document.getElementById('currentTrackName');
+    const currentTrackSource = document.getElementById('currentTrackSource');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const trackSelect = document.getElementById('trackSelect');
+    const audioUploadInput = document.getElementById('audioUploadInput');
+    const bindAudioUrlBtn = document.getElementById('bindAudioUrlBtn');
+
+    const openManagerBtn = document.getElementById('openManagerBtn');
+    const closeManagerBtn = document.getElementById('closeManagerBtn');
+    const managerBackdrop = document.getElementById('managerBackdrop');
+    const managerDrawer = document.getElementById('managerDrawer');
+    const managerSubtitle = document.getElementById('managerSubtitle');
+    const managerList = document.getElementById('managerList');
+
+    const audioUrlModal = document.getElementById('audioUrlModal');
+    const urlTrackTitleInput = document.getElementById('urlTrackTitleInput');
+    const urlTrackLinkInput = document.getElementById('urlTrackLinkInput');
+    const cancelAudioUrlBtn = document.getElementById('cancelAudioUrlBtn');
+    const saveAudioUrlBtn = document.getElementById('saveAudioUrlBtn');
+
+    const generatePosterBtn = document.getElementById('generatePosterBtn');
+    const posterModal = document.getElementById('posterModal');
+    const closePosterBtn = document.getElementById('closePosterBtn');
+    const posterPreviewImg = document.getElementById('posterPreviewImg');
+    const downloadPosterBtn = document.getElementById('downloadPosterBtn');
+
+    const lightbox = document.getElementById('lightbox');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+    const lightboxVisual = document.getElementById('lightboxVisual');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const toast = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function createArtSvg(palette, seedText) {
+      const [bg, mid, dark] = palette || ['#E6E1D9', '#7D8C96', '#262523'];
+      return `
+        <svg viewBox="0 0 600 420" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-${seedText}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="${mid}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="420" fill="url(#g-${seedText})"/>
+          <circle cx="430" cy="130" r="68" fill="#ffffff" fill-opacity="0.26"/>
+          <path d="M0 320 Q160 240 310 300 T600 270 L600 420 L0 420 Z" fill="${dark}" fill-opacity="0.18"/>
+          <path d="M0 355 Q210 295 400 345 T600 330 L600 420 L0 420 Z" fill="${dark}" fill-opacity="0.25"/>
+          <text x="32" y="388" fill="${dark}" fill-opacity="0.45" font-family="Georgia, serif" font-size="14" letter-spacing="4">${seedText}</text>
+        </svg>
+      `;
+    }
+
+    /* ================= 客户端图片自动压缩 (max 1200px) ================= */
+    function compressImageFile(file, maxWidth = 1200, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read error'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode error'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ================= 视图一：收纳盒渲染 ================= */
+    function renderShelf() {
+      recordShelf.innerHTML = '';
+      let totalPhotos = 0;
+
+      MONTHS_DATA.forEach((m, index) => {
+        totalPhotos += m.photos.length;
+        const trackName = m.customAudioName || TRACK_LIBRARY[m.trackKey]?.name || 'Ambient';
+        const spine = document.createElement('button');
+        spine.type = 'button';
+        const offsetHeight = 250 + (index % 3) * 14;
+        spine.style.height = `${offsetHeight}px`;
+        spine.className =
+          'record-spine entering relative shrink-0 w-[64px] sm:w-[70px] md:flex-1 md:min-w-[56px] rounded-t-md rounded-b-[2px] border border-white/15 bg-gradient-to-b from-[#1e1d1b] via-[#151514] to-[#10100f] text-left flex flex-col justify-between p-2.5 sm:p-3 overflow-hidden shadow-lg';
+
+        spine.innerHTML = `
+          <div class="w-full h-1.5 rounded-full opacity-90" style="background-color: ${m.color};"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-[6px] bg-gradient-to-l from-white/10 to-transparent"></div>
+          <div class="flex flex-col items-center my-auto gap-1.5">
+            <span class="font-serif text-[13px] text-paper/45 tracking-widest">${m.num}</span>
+            <span class="font-serif text-lg sm:text-xl text-paper/95 tracking-wider font-medium">${m.abbr}</span>
+            <span class="w-3 h-[1px] bg-paper/20 my-1"></span>
+            <span class="text-[10px] text-paper/50 tracking-widest text-center leading-tight line-clamp-1 max-w-full" title="${trackName}">
+              ♪ ${trackName.split(' ')[0]}
+            </span>
+          </div>
+          <div class="flex items-center justify-center gap-1 pt-2 text-[9px] text-paper/45 font-mono">
+            <span>${m.photos.length}P</span>
+          </div>
+        `;
+
+        spine.addEventListener('mouseenter', () => {
+          const allSpines = Array.from(recordShelf.querySelectorAll('.record-spine'));
+          allSpines.forEach((el, i) => {
+            el.classList.remove('is-hovered', 'shift-left', 'shift-right');
+            if (i === index) el.classList.add('is-hovered');
+            else if (i === index - 1) el.classList.add('shift-left');
+            else if (i === index + 1) el.classList.add('shift-right');
+          });
+        });
+
+        spine.addEventListener('mouseleave', () => {
+          Array.from(recordShelf.querySelectorAll('.record-spine')).forEach((el) =>
+            el.classList.remove('is-hovered', 'shift-left', 'shift-right')
+          );
+        });
+
+        spine.addEventListener('click', () => openMonthStage(index));
+        recordShelf.appendChild(spine);
+        setTimeout(() => spine.classList.remove('entering'), 60 + index * 38);
+      });
+
+      totalPhotosBadge.textContent = `01 — 12 · 共 ${totalPhotos} 张足迹`;
+    }
+
+    function setBoxOpenState(open) {
+      isBoxOpen = open;
+      vinylBox.classList.toggle('box-open', isBoxOpen);
+      vinylBox.classList.toggle('box-closed', !isBoxOpen);
+      lidBtnText.textContent = isBoxOpen ? '合上盒盖' : '开启盒盖';
+      lidBtnDot.className = isBoxOpen
+        ? 'w-1.5 h-1.5 rounded-full bg-emerald-300/80'
+        : 'w-1.5 h-1.5 rounded-full bg-paper/35';
+    }
+
+    toggleLidBtn.addEventListener('click', () => setBoxOpenState(!isBoxOpen));
+    openFromLidBtn.addEventListener('click', () => setBoxOpenState(true));
+
+    /* ================= 视图二：3D 环绕照片舞台 (适配 9–18+ 张) ================= */
+    let orbitCardElements = [];
+
+    function renderOrbitPhotos() {
+      const m = MONTHS_DATA[currentMonthIndex];
+      orbitRing.innerHTML = '';
+      orbitCardElements = [];
+      const count = m.photos.length;
+      orbitCountText.textContent = `${String(count).padStart(2, '0')} PHOTOS`;
+      managerCountInline.textContent = String(count);
+
+      // 根据照片数量动态调整单张卡片宽度，避免 9–18 张互相遮挡
+      const cardWidthCss = count >= 14
+        ? 'clamp(132px, 18vw, 192px)'
+        : count >= 9
+          ? 'clamp(150px, 21vw, 224px)'
+          : 'clamp(185px, 26vw, 268px)';
+
+      m.photos.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'orbit-card';
+        card.style.width = cardWidthCss;
+
+        const src = p.dataUrl || p.url;
+        const mediaHtml = src
+          ? `<img src="${src}" alt="${p.caption || ''}" class="w-full h-full object-cover pointer-events-none" draggable="false" />`
+          : `<div class="w-full h-full pointer-events-none">${createArtSvg(p.palette, `${m.abbr}-${idx + 1}`)}</div>`;
+
+        card.innerHTML = `
+          <div class="orbit-card-inner p-1.5 sm:p-2">
+            <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-black/5">
+              ${mediaHtml}
+            </div>
+            <div class="mt-1.5 px-0.5 pb-0.5">
+              <div class="flex items-center justify-between text-[9px] sm:text-[10px] text-muted tracking-wider">
+                <span>${p.date}</span>
+                <span class="truncate ml-2">${p.location || ''}</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-ink/90 leading-snug line-clamp-1 font-light">
+                ${p.caption || ''}
+              </p>
+            </div>
+          </div>
+          <div class="orbit-reflection"></div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (dragMoved) return;
+          e.stopPropagation();
+          const step = 360 / count;
+          const cardBaseAngle = idx * step;
+          const relative = (((cardBaseAngle + orbitAngle) % 360) + 540) % 360 - 180;
+          if (Math.abs(relative) < 20) {
+            openLightbox(idx);
+          } else {
+            orbitTargetAngle = orbitAngle - relative;
+          }
+        });
+
+        orbitRing.appendChild(card);
+        orbitCardElements.push(card);
+      });
+
+      updateOrbitTransforms();
+    }
+
+    function updateOrbitTransforms() {
+      const count = orbitCardElements.length;
+      if (!count) return;
+
+      const isMobile = window.innerWidth < 640;
+      const densityScale = Math.min(1.42, 1 + Math.max(0, count - 6) * 0.048);
+      const radiusX = isMobile
+        ? Math.min(window.innerWidth * 0.44 * densityScale, 250)
+        : Math.min(window.innerWidth * 0.30 * densityScale, 460);
+      const radiusZ = (isMobile ? 180 : 285) * densityScale;
+      const step = 360 / count;
+
+      orbitCardElements.forEach((card, idx) => {
+        const angleDeg = idx * step + orbitAngle;
+        const rad = (angleDeg * Math.PI) / 180;
+
+        const x = Math.sin(rad) * radiusX;
+        const z = Math.cos(rad) * radiusZ;
+        const depth = (z + radiusZ) / (2 * radiusZ);
+
+        // 12+ 张时增加轻微高低错落，层次更立体
+        const waveY = count >= 9 ? Math.sin(rad * 2) * (isMobile ? 8 : 14) : 0;
+        const yOffset = (1 - depth) * -16 + waveY;
+        const scale = 0.62 + depth * 0.44;
+        const opacity = 0.24 + depth * 0.76;
+        const blurPx = depth < 0.74 ? (0.74 - depth) * 4.2 : 0;
+        const rotateY = -Math.sin(rad) * 18;
+
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${yOffset.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blurPx > 0.12 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+        card.style.zIndex = String(Math.round(depth * 100));
+      });
+    }
+
+    function renderStage(index) {
+      currentMonthIndex = (index + 12) % 12;
+      const m = MONTHS_DATA[currentMonthIndex];
+
+      stageMonthLabel.textContent = `${m.num} · ${m.abbr}`;
+      stageMonthTheme.textContent = m.theme;
+      labelNum.textContent = m.num;
+      labelMonth.textContent = m.abbr;
+      vinylLabel.style.background = `radial-gradient(circle at 35% 30%, ${m.color}, #23211e 130%)`;
+
+      trackSelect.value = m.trackKey || 'winter';
+      if (m.customAudioName) {
+        currentTrackName.textContent = m.customAudioName;
+        currentTrackSource.textContent = m.customAudioBlobKey
+          ? '本地上传音频 (已存 IndexedDB) · 33 RPM'
+          : '已绑定音频外链 · 33 RPM';
+      } else {
+        const t = TRACK_LIBRARY[m.trackKey] || TRACK_LIBRARY.winter;
+        currentTrackName.textContent = t.name;
+        currentTrackSource.textContent = `内置氛围合成音 · ${t.desc}`;
+      }
+
+      orbitAngle = 0;
+      orbitTargetAngle = null;
+      renderOrbitPhotos();
+      if (managerDrawer.classList.contains('drawer-open')) {
+        renderManagerList();
+      }
+    }
+
+    function openMonthStage(index) {
+      renderStage(index);
+      boxView.classList.replace('view-active', 'view-hidden');
+      stageView.classList.replace('view-hidden', 'view-active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function backToBox() {
+      stopPlayback();
+      closeManager();
+      renderShelf();
+      stageView.classList.replace('view-active', 'view-hidden');
+      boxView.classList.replace('view-hidden', 'view-active');
+    }
+
+    backToBoxBtn.addEventListener('click', backToBox);
+    prevMonthBtn.addEventListener('click', () => switchMonth(-1));
+    nextMonthBtn.addEventListener('click', () => switchMonth(1));
+
+    function switchMonth(delta) {
+      const wasPlaying = isPlaying;
+      stopPlayback();
+      renderStage(currentMonthIndex + delta);
+      if (wasPlaying) startPlayback();
+    }
+
+    autoOrbitToggleBtn.addEventListener('click', () => {
+      orbitAutoEnabled = !orbitAutoEnabled;
+      orbitDot.className = orbitAutoEnabled
+        ? 'w-1.5 h-1.5 rounded-full bg-emerald-600'
+        : 'w-1.5 h-1.5 rounded-full bg-black/25';
+      showToast(orbitAutoEnabled ? '已开启自动环绕' : '已暂停自动环绕');
+    });
+
+    /* ================= 3D 轨道拖拽 / 触控 / 滚轮交互 ================= */
+    function onPointerDown(clientX) {
+      isDraggingOrbit = true;
+      dragMoved = false;
+      dragStartX = clientX;
+      lastDragX = clientX;
+      dragVelocity = 0;
+      orbitTargetAngle = null;
+    }
+
+    function onPointerMove(clientX) {
+      if (!isDraggingOrbit) return;
+      const dx = clientX - lastDragX;
+      if (Math.abs(clientX - dragStartX) > 6) dragMoved = true;
+      orbitAngle += dx * 0.34;
+      dragVelocity = dx * 0.24;
+      lastDragX = clientX;
+      updateOrbitTransforms();
+    }
+
+    function onPointerUp() {
+      isDraggingOrbit = false;
+      setTimeout(() => { dragMoved = false; }, 40);
+    }
+
+    orbitViewport.addEventListener('mousedown', (e) => onPointerDown(e.clientX));
+    window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+    window.addEventListener('mouseup', onPointerUp);
+
+    orbitViewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) onPointerDown(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (isDraggingOrbit && e.touches.length === 1) onPointerMove(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchend', onPointerUp);
+
+    orbitViewport.addEventListener('wheel', (e) => {
+      if (!stageView.classList.contains('view-active')) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      orbitTargetAngle = null;
+      orbitAngle -= delta * 0.08;
+      updateOrbitTransforms();
+      e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      if (stageView.classList.contains('view-active')) updateOrbitTransforms();
+    });
+
+    /* ================= 主动画循环 ================= */
+    function animateFrame() {
+      if (isPlaying) {
+        discSpeed += (TARGET_DISC_SPEED - discSpeed) * 0.06;
+      } else {
+        discSpeed *= 0.94;
+        if (discSpeed < 0.002) discSpeed = 0;
+      }
+      discAngle = (discAngle + discSpeed) % 360;
+      vinylSpinner.style.transform = `rotate(${discAngle}deg)`;
+
+      if (stageView.classList.contains('view-active') && !isDraggingOrbit) {
+        let changed = false;
+        if (orbitTargetAngle !== null) {
+          const diff = orbitTargetAngle - orbitAngle;
+          if (Math.abs(diff) < 0.25) {
+            orbitAngle = orbitTargetAngle;
+            orbitTargetAngle = null;
+          } else {
+            orbitAngle += diff * 0.1;
+          }
+          changed = true;
+        } else if (Math.abs(dragVelocity) > 0.02) {
+          orbitAngle += dragVelocity;
+          dragVelocity *= 0.93;
+          changed = true;
+        } else if (orbitAutoEnabled) {
+          orbitAngle += isPlaying ? 0.14 : 0.045;
+          changed = true;
+        }
+        if (changed) updateOrbitTransforms();
+      }
+      requestAnimationFrame(animateFrame);
+    }
+
+    /* ================= 音频引擎（内置合成 / 本地 Blob / 外链） ================= */
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playAmbientChord(trackKey) {
+      if (!audioCtx) return;
+      const track = TRACK_LIBRARY[trackKey] || TRACK_LIBRARY.winter;
+      const now = audioCtx.currentTime;
+      track.notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = track.wave;
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peak = (0.032 * volumeLevel) / (i * 0.4 + 1);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(Math.max(0.0001, peak), now + 0.9);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + track.tempo / 1000 + 1.2);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + track.tempo / 1000 + 1.5);
+      });
+    }
+
+    async function startPlayback() {
+      const m = MONTHS_DATA[currentMonthIndex];
+      isPlaying = true;
+      tonearm.classList.remove('tonearm-rest');
+      tonearm.classList.add('tonearm-engaged');
+      playIcon.textContent = '❚❚';
+      playIcon.classList.remove('ml-0.5');
+      turntableLed.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]';
+      turntableStatus.textContent = 'Playing · 33 RPM';
+      eqBars.classList.add('eq-playing');
+
+      if (customAudioEl) {
+        customAudioEl.pause();
+        customAudioEl = null;
+      }
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+
+      if (m.customAudioBlobKey) {
+        const blob = await idbGet(m.customAudioBlobKey);
+        if (blob) {
+          activeBlobUrl = URL.createObjectURL(blob);
+          customAudioEl = new Audio(activeBlobUrl);
+          customAudioEl.loop = true;
+          customAudioEl.volume = volumeLevel;
+          customAudioEl.play().catch(() => showToast('音频播放被浏览器拦截，请再点一次'));
+          return;
+        }
+      }
+
+      if (m.customAudioUrl) {
+        customAudioEl = new Audio(m.customAudioUrl);
+        customAudioEl.loop = true;
+        customAudioEl.volume = volumeLevel;
+        customAudioEl.play().catch(() => {
+          showToast('外链暂无法直接解码，已切换为内置氛围音');
+          initAudioContext();
+          playAmbientChord(m.trackKey || 'winter');
+        });
+        return;
+      }
+
+      initAudioContext();
+      playAmbientChord(m.trackKey || 'winter');
+      clearInterval(ambientTimer);
+      ambientTimer = setInterval(() => {
+        if (isPlaying) playAmbientChord(m.trackKey || 'winter');
+      }, (TRACK_LIBRARY[m.trackKey] || TRACK_LIBRARY.winter).tempo);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      tonearm.classList.remove('tonearm-engaged');
+      tonearm.classList.add('tonearm-rest');
+      playIcon.textContent = '▶';
+      playIcon.classList.add('ml-0.5');
+      turntableLed.className = 'w-2 h-2 rounded-full bg-paper/25 border border-black/40';
+      turntableStatus.textContent = 'Standby';
+      eqBars.classList.remove('eq-playing');
+
+      clearInterval(ambientTimer);
+      ambientTimer = null;
+      if (customAudioEl) customAudioEl.pause();
+    }
+
+    function togglePlayback() {
+      if (isPlaying) stopPlayback();
+      else startPlayback();
+    }
+
+    playPauseBtn.addEventListener('click', togglePlayback);
+    stageVinyl.addEventListener('click', togglePlayback);
+
+    volumeSlider.addEventListener('input', (e) => {
+      volumeLevel = parseFloat(e.target.value);
+      if (customAudioEl) customAudioEl.volume = volumeLevel;
+    });
+
+    trackSelect.addEventListener('change', async (e) => {
+      const m = MONTHS_DATA[currentMonthIndex];
+      m.trackKey = e.target.value;
+      m.customAudioUrl = null;
+      m.customAudioName = null;
+      if (m.customAudioBlobKey) {
+        await idbDelete(m.customAudioBlobKey);
+        m.customAudioBlobKey = null;
+      }
+      await saveDraftToIDB();
+      renderStage(currentMonthIndex);
+      showToast(`已切换：${TRACK_LIBRARY[m.trackKey].name}`);
+      if (isPlaying) {
+        stopPlayback();
+        startPlayback();
+      }
+    });
+
+    audioUploadInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const m = MONTHS_DATA[currentMonthIndex];
+      const blobKey = `audio_month_${m.num}`;
+      await idbSet(blobKey, file);
+      m.customAudioBlobKey = blobKey;
+      m.customAudioUrl = null;
+      m.customAudioName = file.name.replace(/\.[^/.]+$/, '');
+      await saveDraftToIDB();
+      renderStage(currentMonthIndex);
+      showToast(`已保存本地音频：${m.customAudioName}`);
+      stopPlayback();
+      startPlayback();
+      e.target.value = '';
+    });
+
+    /* ================= 音频外链绑定弹窗 ================= */
+    bindAudioUrlBtn.addEventListener('click', () => {
+      const m = MONTHS_DATA[currentMonthIndex];
+      urlTrackTitleInput.value = m.customAudioName || '';
+      urlTrackLinkInput.value = m.customAudioUrl || '';
+      audioUrlModal.classList.remove('hidden');
+      audioUrlModal.classList.add('flex');
+    });
+
+    cancelAudioUrlBtn.addEventListener('click', () => {
+      audioUrlModal.classList.add('hidden');
+      audioUrlModal.classList.remove('flex');
+    });
+
+    saveAudioUrlBtn.addEventListener('click', async () => {
+      const title = urlTrackTitleInput.value.trim();
+      const url = urlTrackLinkInput.value.trim();
+      if (!url) {
+        showToast('请填入有效的音频链接');
+        return;
+      }
+      const m = MONTHS_DATA[currentMonthIndex];
+      m.customAudioUrl = url;
+      m.customAudioName = title || '外链音频';
+      if (m.customAudioBlobKey) {
+        await idbDelete(m.customAudioBlobKey);
+        m.customAudioBlobKey = null;
+      }
+      await saveDraftToIDB();
+      audioUrlModal.classList.add('hidden');
+      audioUrlModal.classList.remove('flex');
+      renderStage(currentMonthIndex);
+      showToast(`已绑定外链：${m.customAudioName}`);
+    });
+
+    /* ================= 多选照片导入（自动压缩 ≤1200px） ================= */
+    async function handlePhotoFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      showToast(`正在压缩并导入 ${files.length} 张照片…`);
+      const m = MONTHS_DATA[currentMonthIndex];
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file, 1200, 0.8);
+          m.photos.unshift({
+            id: `${m.num}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            date: dateStr,
+            location: '手机相册 · 新导入',
+            caption: file.name.replace(/\.[^/.]+$/, ''),
+            dataUrl,
+            palette: ['#E2DFDA', m.color, '#262523'],
+          });
+        } catch (_) {}
+      }
+
+      orbitAngle = 0;
+      orbitTargetAngle = null;
+      await saveDraftToIDB();
+      renderOrbitPhotos();
+      if (managerDrawer.classList.contains('drawer-open')) renderManagerList();
+      showToast(`已导入 ${files.length} 张照片并自动保存`);
+    }
+
+    photoUploadInput.addEventListener('change', (e) => {
+      handlePhotoFiles(e.target.files);
+      e.target.value = '';
+    });
+    photoUploadInputDrawer.addEventListener('change', (e) => {
+      handlePhotoFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    /* ================= 照片管理抽屉 ================= */
+    function openManager() {
+      renderManagerList();
+      managerBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => managerBackdrop.classList.remove('opacity-0'));
+      managerDrawer.classList.remove('drawer-closed');
+      managerDrawer.classList.add('drawer-open');
+    }
+
+    function closeManager() {
+      managerDrawer.classList.remove('drawer-open');
+      managerDrawer.classList.add('drawer-closed');
+      managerBackdrop.classList.add('opacity-0');
+      setTimeout(() => managerBackdrop.classList.add('hidden'), 300);
+    }
+
+    function renderManagerList() {
+      const m = MONTHS_DATA[currentMonthIndex];
+      managerSubtitle.textContent = `${m.num} · ${m.abbr} · 共 ${m.photos.length} 张照片`;
+      managerList.innerHTML = '';
+
+      m.photos.forEach((p, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-3 rounded-xl bg-white border border-black/10 shadow-sm flex gap-3';
+        const src = p.dataUrl || p.url;
+        const thumb = src
+          ? `<img src="${src}" class="w-20 h-20 rounded-lg object-cover shrink-0 bg-black/5" />`
+          : `<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">${createArtSvg(p.palette, `${m.abbr}-${idx + 1}`)}</div>`;
+
+        item.innerHTML = `
+          ${thumb}
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-center gap-1.5">
+              <input data-field="date" value="${p.date || ''}" class="w-24 px-2 py-1 rounded border border-black/10 text-[11px] bg-paper/60" placeholder="日期" />
+              <input data-field="location" value="${p.location || ''}" class="flex-1 min-w-0 px-2 py-1 rounded border border-black/10 text-[11px] bg-paper/60" placeholder="地点" />
+            </div>
+            <input data-field="caption" value="${p.caption || ''}" class="w-full px-2 py-1 rounded border border-black/10 text-xs bg-paper/60" placeholder="一句话短评…" />
+            <div class="flex items-center justify-between pt-0.5">
+              <button data-action="cover" class="text-[11px] ${idx === 0 ? 'text-amber-700 font-medium' : 'text-muted hover:text-ink'}">
+                ${idx === 0 ? '★ 当前封面' : '设为封面'}
+              </button>
+              <button data-action="delete" class="text-[11px] text-red-600/80 hover:text-red-700">删除</button>
+            </div>
+          </div>
+        `;
+
+        item.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', async (ev) => {
+            p[ev.target.dataset.field] = ev.target.value;
+            await saveDraftToIDB();
+            renderOrbitPhotos();
+          });
+        });
+
+        item.querySelector('[data-action="cover"]').addEventListener('click', async () => {
+          if (idx === 0) return;
+          const [picked] = m.photos.splice(idx, 1);
+          m.photos.unshift(picked);
+          orbitAngle = 0;
+          await saveDraftToIDB();
+          renderOrbitPhotos();
+          renderManagerList();
+          showToast('已设为本月封面（正前方 C 位）');
+        });
+
+        item.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if (m.photos.length <= 1) {
+            showToast('至少保留 1 张照片');
+            return;
+          }
+          m.photos.splice(idx, 1);
+          await saveDraftToIDB();
+          renderOrbitPhotos();
+          renderManagerList();
+          showToast('已删除照片');
+        });
+
+        managerList.appendChild(item);
+      });
+    }
+
+    openManagerBtn.addEventListener('click', openManager);
+    closeManagerBtn.addEventListener('click', closeManager);
+    managerBackdrop.addEventListener('click', closeManager);
+
+    /* ================= 导出 / 导入 JSON 备份 & 重置 ================= */
+    exportJsonBtn.addEventListener('click', () => {
+      const payload = {
+        year: 2026,
+        title: '2026 年度黑胶唱片足迹盒',
+        exportedAt: new Date().toISOString(),
+        months: MONTHS_DATA.map((m, i) => ({
+          month: i + 1,
+          label: m.abbr,
+          theme: m.theme,
+          themeColor: m.color,
+          trackKey: m.trackKey,
+          music: {
+            title: m.customAudioName || TRACK_LIBRARY[m.trackKey]?.name || '',
+            url: m.customAudioUrl || `./assets/audio/${m.num}.mp3`,
+          },
+          photos: m.photos.map((p, idx) => ({
+            id: p.id,
+            date: p.date,
+            location: p.location,
+            caption: p.caption,
+            dataUrl: p.dataUrl || null,
+            url: p.url || `./assets/photos/${m.num}/${String(idx + 1).padStart(2, '0')}.jpg`,
+            palette: p.palette,
+          })),
+        })),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'year-2026.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('已导出 year-2026.json 备份文件');
+    });
+
+    importJsonInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const json = JSON.parse(text);
+        if (!Array.isArray(json.months)) throw new Error('格式不正确');
+        const next = buildDefaultMonths();
+        json.months.forEach((rm, i) => {
+          const idx = typeof rm.month === 'number' ? rm.month - 1 : i;
+          if (idx >= 0 && idx < 12) {
+            next[idx] = {
+              ...next[idx],
+              theme: rm.theme || next[idx].theme,
+              color: rm.themeColor || rm.color || next[idx].color,
+              trackKey: rm.trackKey || next[idx].trackKey,
+              customAudioName: rm.music?.title || rm.customAudioName || null,
+              customAudioUrl: rm.music?.url || rm.customAudioUrl || null,
+              photos: Array.isArray(rm.photos) && rm.photos.length ? rm.photos : next[idx].photos,
+            };
+          }
+        });
+        MONTHS_DATA = next;
+        await saveDraftToIDB();
+        renderShelf();
+        showToast('已成功导入 JSON 备份');
+      } catch (_) {
+        showToast('JSON 文件格式有误，导入失败');
+      }
+      e.target.value = '';
+    });
+
+    resetDemoBtn.addEventListener('click', async () => {
+      await idbDelete('year_2026_draft');
+      MONTHS_DATA = buildDefaultMonths();
+      renderShelf();
+      updateBadgeStatus('已恢复默认示例数据', 'bg-amber-600');
+      showToast('已恢复默认示例');
+    });
+
+    /* ================= 一键生成朋友圈高清分享海报 (Canvas) ================= */
+    function loadImgAsync(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function generateSharePoster() {
+      showToast('正在合成高清分享海报…');
+      const m = MONTHS_DATA[currentMonthIndex];
+      const W = 1080;
+      const H = 1620;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 暖象牙白纸感背景
+      ctx.fillStyle = '#F5F3EF';
+      ctx.fillRect(0, 0, W, H);
+
+      // 外框细线
+      ctx.strokeStyle = 'rgba(30,29,27,0.12)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      // 顶部标题
+      ctx.fillStyle = '#1E1D1B';
+      ctx.font = '600 96px Georgia, serif';
+      ctx.fillText('2026', 88, 175);
+
+      ctx.fillStyle = '#7B776F';
+      ctx.font = 'italic 30px Georgia, serif';
+      ctx.fillText('Twelve months in rotation', 88, 224);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#1E1D1B';
+      ctx.font = '500 54px Georgia, serif';
+      ctx.fillText(`${m.num} · ${m.abbr}`, W - 88, 165);
+      ctx.fillStyle = '#7B776F';
+      ctx.font = '400 24px sans-serif';
+      ctx.fillText(m.theme, W - 88, 212);
+      ctx.textAlign = 'left';
+
+      // 右上迷你黑胶装饰
+      const vx = W - 180;
+      const vy = 310;
+      ctx.beginPath();
+      ctx.arc(vx, vy, 86, 0, Math.PI * 2);
+      ctx.fillStyle = '#161615';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(vx, vy, 34, 0, Math.PI * 2);
+      ctx.fillStyle = m.color;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(vx, vy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#F5F3EF';
+      ctx.fill();
+
+      // 曲目信息
+      const trackLabel = m.customAudioName || TRACK_LIBRARY[m.trackKey]?.name || 'Ambient';
+      ctx.fillStyle = '#1E1D1B';
+      ctx.font = '400 28px Georgia, serif';
+      ctx.fillText(`♪  Now Playing: ${trackLabel}`, 88, 320);
+      ctx.fillStyle = '#7B776F';
+      ctx.font = '400 21px sans-serif';
+      ctx.fillText(`本月共记录 ${m.photos.length} 张足迹照片`, 88, 360);
+
+      // 九宫格精选照片（最多 9 张）
+      const gridTop = 430;
+      const gap = 18;
+      const gridWidth = W - 176;
+      const cellSize = (gridWidth - gap * 2) / 3;
+      const picks = m.photos.slice(0, 9);
+
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const x = 88 + col * (cellSize + gap);
+        const y = gridTop + row * (cellSize + gap);
+
+        ctx.fillStyle = '#E8E4DC';
+        ctx.fillRect(x, y, cellSize, cellSize);
+
+        const p = picks[i];
+        if (p) {
+          const src = p.dataUrl || p.url;
+          const img = await loadImgAsync(src);
+          if (img) {
+            // 居中裁剪 cover
+            const iw = img.width;
+            const ih = img.height;
+            const side = Math.min(iw, ih);
+            const sx = (iw - side) / 2;
+            const sy = (ih - side) / 2;
+            ctx.drawImage(img, sx, sy, side, side, x, y, cellSize, cellSize);
+          } else {
+            const [bg, mid] = p.palette || ['#DDE2E6', m.color];
+            const grad = ctx.createLinearGradient(x, y, x + cellSize, y + cellSize);
+            grad.addColorStop(0, bg);
+            grad.addColorStop(1, mid);
+            ctx.fillStyle = grad;
+            ctx.fillRect(x, y, cellSize, cellSize);
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.beginPath();
+            ctx.arc(x + cellSize * 0.7, y + cellSize * 0.3, cellSize * 0.16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(30,29,27,0.55)';
+            ctx.font = '400 18px sans-serif';
+            ctx.fillText(p.location || p.date, x + 16, y + cellSize - 18);
+          }
+        }
+      }
+
+      // 底部页脚与分享提示
+      const footY = gridTop + cellSize * 3 + gap * 2 + 86;
+      ctx.strokeStyle = 'rgba(30,29,27,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(88, footY - 36);
+      ctx.lineTo(W - 88, footY - 36);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1E1D1B';
+      ctx.font = '500 28px Georgia, serif';
+      ctx.fillText('2026 年度黑胶唱片足迹盒', 88, footY + 8);
+      ctx.fillStyle = '#7B776F';
+      ctx.font = '400 20px sans-serif';
+      ctx.fillText('把十二个月的光影与旋律，放进一只黑胶盒子里。', 88, footY + 46);
+      ctx.fillText(location.href.startsWith('http') ? location.href : 'GitHub Pages 静态部署后可附在线访问链接', 88, footY + 82);
+
+      // 右下角极简装饰方块（二维码占位）
+      ctx.strokeStyle = '#1E1D1B';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(W - 188, footY - 14, 100, 100);
+      ctx.fillStyle = '#1E1D1B';
+      ctx.fillRect(W - 176, footY - 2, 24, 24);
+      ctx.fillRect(W - 124, footY - 2, 24, 24);
+      ctx.fillRect(W - 176, footY + 50, 24, 24);
+      ctx.font = '400 14px sans-serif';
+      ctx.fillText('2026 LP', W - 134, footY + 68);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      posterPreviewImg.src = dataUrl;
+      posterModal.classList.remove('hidden');
+      posterModal.classList.add('flex');
+
+      downloadPosterBtn.onclick = () => {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `2026-${m.num}-${m.abbr}-poster.png`;
+        a.click();
+        showToast('海报已开始下载');
+      };
+    }
+
+    generatePosterBtn.addEventListener('click', generateSharePoster);
+    closePosterBtn.addEventListener('click', () => {
+      posterModal.classList.add('hidden');
+      posterModal.classList.remove('flex');
+    });
+
+    /* ================= 灯箱预览 ================= */
+    function openLightbox(photoIdx) {
+      const m = MONTHS_DATA[currentMonthIndex];
+      currentLightboxIndex = (photoIdx + m.photos.length) % m.photos.length;
+      const photo = m.photos[currentLightboxIndex];
+
+      lightboxMeta.textContent = `${photo.date} · ${photo.location || ''}`;
+      lightboxCaption.textContent = photo.caption || '';
+      const src = photo.dataUrl || photo.url;
+      lightboxVisual.innerHTML = src
+        ? `<img src="${src}" alt="${photo.caption || ''}" class="max-h-[72vh] w-auto rounded-lg object-contain" />`
+        : `<div class="w-full max-w-3xl aspect-[10/7]">${createArtSvg(photo.palette, `${m.abbr}-${currentLightboxIndex + 1}`)}</div>`;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('opacity-0');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }, 280);
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentLightboxIndex - 1);
+    });
+    lightboxNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentLightboxIndex + 1);
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    /* ================= 键盘快捷键 ================= */
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightbox(currentLightboxIndex - 1);
+        else if (e.key === 'ArrowRight') openLightbox(currentLightboxIndex + 1);
+        return;
+      }
+      if (stageView.classList.contains('view-active')) {
+        if (e.key === 'ArrowLeft') switchMonth(-1);
+        else if (e.key === 'ArrowRight') switchMonth(1);
+        else if (e.key === 'Escape') backToBox();
+        else if (e.key === ' ' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          togglePlayback();
+        }
+      }
+    });
+
+    /* ================= 初始化 ================= */
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadInitialData();
+      renderShelf();
+      animateFrame();
+    });
+  </script>
+</body>
+</html>
